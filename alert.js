@@ -142,8 +142,6 @@ for (let i = 0; i < questions.length; i++) {
     if (result===true){ //or if result(boolean)
         score++;
     }
-    else {
-        score;
     };
 };
 
@@ -151,5 +149,3 @@ console.log(score);
 
 //console.log(answers);
 
-// console.log(questions);
-//console.log(questions.length);
