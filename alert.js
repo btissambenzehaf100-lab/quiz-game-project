@@ -143,9 +143,27 @@ for (let i = 0; i < questions.length; i++) {
         score++;
     }
     };
-};
 
 console.log(score);
+
+let finalResult = "your score is ; "+ score+ "/" + questions.length ;
+
+console.log(finalResult);
+alert(finalResult);
+
+let message ;
+    if (score ===questions.length){
+        message = "great" ; 
+    }
+    else if (score >= 4){
+        message = "good"
+    }
+    else{
+        message = "try again!"
+    };
+
+alert(message, playerName);
+console.log(message, playerName);
 
 //console.log(answers);
 
