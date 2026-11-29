@@ -68,68 +68,72 @@ let answers = [];
 function quiz(question, correctAnswer) {
     let answer = prompt(question, "");
     answers.push(answer);
+
     let correctOrNot;
-    if (typeof correctAnswer === "function"){
-        correctOrNot = correctAnswer(answer)};
-}
+
+    if (typeof correctAnswer === "function") {
+        correctOrNot = correctAnswer(answer)
+    };
+
+    else {
+        correctOrNot = correctAnswer === answer;
+    };
+
+
+    if (correctOrNot) { // (ansewr === correctAnswer a remplace par correctOrNot)
+        console.log("correct");
+        return true;
+    };
+
+    else {
+        console.log("wrong");
+        return false;
+    }
+};
+
+    quiz("what is the capital of france?", "paris");
+    quiz("How many planets are in the solar system?", "8");
+    quiz("What is the capital of Japan?", "tokyo");
+    quiz("What is the largest ocean in the world?", "pacific");
+    quiz("Which planet is known as the Red Planet?", "mars");
+
+    function quizAnd() {
+        let quiz1 = prompt("Which number is greater than 10 and less than 20?", "")
+        answers.push(quiz1)
+        if (quiz1 > 10 && quiz1 < 20) {
+            console.log("correct");
+        }
         else {
-    correctOrNot = correctAnswer === answers;
-}
+            console.log("wrong");
+        }
+    };
 
-if (answer === correctAnswer) {
-    console.log("correct");
-    return true;
-}
+    quizAnd();
 
-else {
-    console.log("wrong");
-    return false;
-}
-};
+    function quizOr() {
+        let quiz2 = prompt("Which of these animals can fly: eagle, lion, parrot?", "")
+        answers.push(quiz2)
+        if (quiz2 === "eagle" || quiz2 === "parrot") {
+            console.log("correct");
+        }
+        else {
+            console.log("wrong");
+        }
+    };
+    quizOr();
 
-quiz("what is the capital of france?", "paris");
-quiz("How many planets are in the solar system?", "8");
-quiz("What is the capital of Japan?", "tokyo");
-quiz("What is the largest ocean in the world?", "pacific");
-quiz("Which planet is known as the Red Planet?", "mars");
+    function quizNot() {
+        let quiz3 = prompt("Which of these numbers is NOT even : 12, 7, 8", "")
+        answers.push(quiz3)
+        if (!(quiz3 % 2 == 0)) {
+            console.log("correct");
+        }
+        else {
+            console.log("wrong");
+        }
+    };
+    quizNot();
 
-function quizAnd() {
-    let quiz1 = prompt("Which number is greater than 10 and less than 20?", "")
-    answers.push(quiz1)
-    if (quiz1 > 10 && quiz1 < 20) {
-        console.log("correct");
-    }
-    else {
-        console.log("wrong");
-    }
-};
-
-quizAnd();
-
-function quizOr() {
-    let quiz2 = prompt("Which of these animals can fly: eagle, lion, parrot?", "")
-    answers.push(quiz2)
-    if (quiz2 === "eagle" || quiz2 === "parrot") {
-        console.log("correct");
-    }
-    else {
-        console.log("wrong");
-    }
-};
-quizOr();
-
-function quizNot() {
-    let quiz3 = prompt("Which of these numbers is NOT even : 12, 7, 8", "")
-    answers.push(quiz3)
-    if (!(quiz3 % 2 == 0)) {
-        console.log("correct");
-    }
-    else {
-        console.log("wrong");
-    }
-};
-quizNot();
-
-console.log(answers)
-console.log(questions);
-console.log(questions.length);
+    console.log(answers)
+    console.log(questions);
+    console.log(questions.length);
