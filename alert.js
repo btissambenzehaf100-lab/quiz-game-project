@@ -41,43 +41,50 @@ let questions = [
         correctAnswer: "mars",
     },
     {
-        id:6,
-        question:"Which number is greater than 10 and less than 20?",
-        correctAnswer:function(quiz1){
+        id: 6,
+        question: "Which number is greater than 10 and less than 20?",
+        correctAnswer: function (quiz1) {
             return quiz1 > 10 && quiz1 < 20;
         },
     },
     {
         id: 7,
-        question:"Which of these animals can fly: eagle, lion, parrot?",
-        correctAnswer:function(quiz2){
+        question: "Which of these animals can fly: eagle, lion, parrot?",
+        correctAnswer: function (quiz2) {
             return quiz2 === "eagle" || quiz2 === "parrot";
         },
     },
     {
         id: 8,
-        question:"Which of these numbers is NOT even : 12, 7, 8",
-        correctAnswer:function(quiz3){
+        question: "Which of these numbers is NOT even : 12, 7, 8",
+        correctAnswer: function (quiz3) {
             return !(quiz3 % 2 == 0);
         },
     },
 ];
-
 
 let answers = [];
 
 function quiz(question, correctAnswer) {
     let answer = prompt(question, "");
     answers.push(answer);
-    if (answer === correctAnswer) {
-        console.log("correct");
-        return true;
-    }
+    let correctOrNot;
+    if (typeof correctAnswer === "function"){
+        correctOrNot = correctAnswer(answer)};
+}
+        else {
+    correctOrNot = correctAnswer === answers;
+}
 
-    else {
-        console.log("wrong");
-        return false;
-    }
+if (answer === correctAnswer) {
+    console.log("correct");
+    return true;
+}
+
+else {
+    console.log("wrong");
+    return false;
+}
 };
 
 quiz("what is the capital of france?", "paris");
