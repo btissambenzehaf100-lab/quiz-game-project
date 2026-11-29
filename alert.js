@@ -134,11 +134,22 @@ function quizNot() {
 };
 quizNot();*/
 
+let score = 0;
+
 for (let i = 0; i < questions.length; i++) {
-    quiz(questions[i].question, questions[i].correctAnswer)
+    //quiz(questions[i].question, questions[i].correctAnswer);
+    let result = quiz (questions[i].question, questions[i].correctAnswer);
+    if (result===true){ //or if result(boolean)
+        score++;
+    }
+    else {
+        score;
+    };
 };
 
-console.log(answers);
+console.log(score);
+
+//console.log(answers);
 
 // console.log(questions);
 //console.log(questions.length);
