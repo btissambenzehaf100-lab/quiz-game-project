@@ -65,11 +65,34 @@ let questions = [
 
 let answers = [];
 
-function quiz(question, correctAnswer) {
+function askQuestion(question) {
     let answer = prompt(question, "");
     answers.push(answer);
+    return answer;
+};
 
+function checkAnswer(answer,correctAnswer){
     let correctOrNot;
+
+    if (typeof correctAnswer === "function") {
+        correctOrNot = correctAnswer(answer);
+    }
+
+    else {
+        correctOrNot = correctAnswer === answer;
+    };
+
+    return correctOrNot;
+
+};
+
+function quiz(question, correctAnswer) {
+    /* let answer = prompt(question, "");
+     answers.push(answer);*/ //actions en function askQuestion.
+
+    let answer= askQuestion(question);
+
+    /*let correctOrNot;
 
     if (typeof correctAnswer === "function") {
         correctOrNot = correctAnswer(answer)
@@ -77,7 +100,7 @@ function quiz(question, correctAnswer) {
 
     else {
         correctOrNot = correctAnswer === answer;
-    };
+    };*/ //action en 
 
 
     if (correctOrNot) { // (ansewr === correctAnswer a remplace par correctOrNot)
@@ -138,32 +161,36 @@ let score = 0;
 
 for (let i = 0; i < questions.length; i++) {
     //quiz(questions[i].question, questions[i].correctAnswer);
-    let result = quiz (questions[i].question, questions[i].correctAnswer);
-    if (result===true){ //or if result(boolean)
+    let result = quiz(questions[i].question, questions[i].correctAnswer);
+    if (result === true) { //or if result(boolean)
         score++;
     }
-    };
+};
 
 console.log(score);
 
-let finalResult = "your score is ; "+ score+ "/" + questions.length ;
+let finalResult = "your score is ; " + score + "/" + questions.length;
 
 console.log(finalResult);
 alert(finalResult);
 
-let message ;
-    if (score ===questions.length){
-        message = "great" ; 
-    }
-    else if (score >= 4){
-        message = "good"
-    }
-    else{
-        message = "try again!"
-    };
+let message;
+if (score === questions.length) {
+    message = "great";
+}
+else if (score >= 4) {
+    message = "good"
+}
+else {
+    message = "try again!"
+};
 
 alert(message, playerName);
 console.log(message, playerName);
 
 //console.log(answers);
+
+
+
+
 
