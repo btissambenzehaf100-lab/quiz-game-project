@@ -71,7 +71,7 @@ function askQuestion(question) {
     return answer;
 };
 
-function checkAnswer(answer,correctAnswer){
+function checkAnswer(answer, correctAnswer) {
     let correctOrNot;
 
     if (typeof correctAnswer === "function") {
@@ -86,12 +86,34 @@ function checkAnswer(answer,correctAnswer){
 
 };
 
+function showResult(score, totalQuestions,playerName) {
+    let finalResult = "your score is ; " + score + "/" + totalQuestions;
+    console.log(finalResult);
+    alert(finalResult);
+
+    let message;
+    if (score === totalQuestions) {
+        message = "great";
+    }
+    else if (score >= 4) {
+        message = "good"
+    }
+    else {
+        message = "try again!"
+    };
+
+    alert(message + " " +playerName);
+    console.log(message, playerName);
+};
+
 function quiz(question, correctAnswer) {
+
+    let answer = askQuestion(question);
+
+    let correctOrNot = checkAnswer(answer, correctAnswer);
+
     /* let answer = prompt(question, "");
-     answers.push(answer);*/ //actions en function askQuestion.
-
-    let answer= askQuestion(question);
-
+        answers.push(answer);*/ //actions en F askQuestion.
     /*let correctOrNot;
 
     if (typeof correctAnswer === "function") {
@@ -100,7 +122,7 @@ function quiz(question, correctAnswer) {
 
     else {
         correctOrNot = correctAnswer === answer;
-    };*/ //action en 
+    };*/ //action en F chechAnswer.
 
 
     if (correctOrNot) { // (ansewr === correctAnswer a remplace par correctOrNot)
@@ -160,16 +182,17 @@ quizNot();*/
 let score = 0;
 
 for (let i = 0; i < questions.length; i++) {
-    //quiz(questions[i].question, questions[i].correctAnswer);
     let result = quiz(questions[i].question, questions[i].correctAnswer);
     if (result === true) { //or if result(boolean)
         score++;
     }
 };
 
-console.log(score);
+showResult(score, questions.length ,playerName);
 
-let finalResult = "your score is ; " + score + "/" + questions.length;
+//console.log(score); remplacer par le call F showResult.
+
+/*let finalResult = "your score is ; " + score + "/" + questions.length;
 
 console.log(finalResult);
 alert(finalResult);
@@ -185,8 +208,8 @@ else {
     message = "try again!"
 };
 
-alert(message, playerName);
-console.log(message, playerName);
+alert(message+ playerName);
+console.log(message, playerName);*/ //deplacer dans F show result et length remplace par variable fix.
 
 //console.log(answers);
 
